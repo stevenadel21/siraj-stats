@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B0908">
+<title>SIRAJ — الإحصائيات</title>
+<style>
+:root{--bg:#0B0908;--card:#151110;--line:rgba(216,169,79,.22);--gold:#D8A94F;--ink:#F8F0E2;--dim:#A79C8B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 48px}
+h1{font-size:19px;margin:0 0 2px;font-weight:700}
+.sub{color:var(--dim);font-size:12.5px;line-height:1.7;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+.k{color:var(--dim);font-size:11.5px;margin-bottom:6px}
+.v{font-size:24px;font-weight:700;letter-spacing:-.5px}
+.v small{font-size:12px;font-weight:500;color:var(--dim);margin-inline-start:6px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.sec h2{font-size:13.5px;margin:0 0 12px;font-weight:600;color:var(--gold)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:96px}
+.bars div{flex:1;background:linear-gradient(180deg,var(--gold),rgba(216,169,79,.35));
+  border-radius:3px 3px 0 0;min-height:3px}
+.bars div.z{background:rgba(255,255,255,.07)}
+.days{display:flex;justify-content:space-between;color:var(--dim);font-size:10px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:start;color:var(--dim);font-weight:500;font-size:11px;padding:0 0 8px}
+td{padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
+td.n{font-variant-numeric:tabular-nums;color:var(--dim);text-align:end}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;
+  padding:1px 7px;font-size:11px;color:var(--gold)}
+.note{color:var(--dim);font-size:11.5px;line-height:1.8;margin-top:10px}
+.err{background:#2a1414;border:1px solid #5a2a2a;color:#f0c0c0;padding:12px;border-radius:12px;font-size:13px}
+.hide{display:none}
+@media(min-width:560px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SIRAJ — الإحصائيات</h1>
+  <p class="sub">عدد فتحات التطبيق، والأجهزة، والبلاد. مفيش حسابات ومفيش أي بيانات شخصية — الأسماء اللي تحت كتبها الناس بنفسها، يعني ألقاب مش حسابات موثّقة.</p>
+  <div id="err" class="err hide"></div>
+  <div id="body" class="hide">
+    <div class="grid">
+      <div class="card"><div class="k">إجمالي الفتحات</div><div class="v" id="s-total">—</div></div>
+      <div class="card"><div class="k">أجهزة مختلفة</div><div class="v" id="s-dev">—</div></div>
+      <div class="card"><div class="k">أسماء مختلفة</div><div class="v" id="s-names">—</div></div>
+      <div class="card"><div class="k">آخر فتحة</div><div class="v" id="s-last" style="font-size:13px;font-weight:600">—</div></div>
+      <div class="card"><div class="k">النهاردة</div><div class="v"><span id="s-today">—</span><small><span id="s-todaydev">—</span> جهاز</small></div></div>
+      <div class="card"><div class="k">آخر ٧ أيام</div><div class="v"><span id="s-d7">—</span><small><span id="s-d7dev">—</span> جهاز</small></div></div>
+      <div class="card"><div class="k">من التطبيق المثبّت</div><div class="v" id="s-apk" style="font-size:20px">—</div></div>
+      <div class="card"><div class="k">من المتصفح</div><div class="v" id="s-web" style="font-size:20px">—</div></div>
+    </div>
+
+    <div class="sec">
+      <h2>الفتحات كل يوم — آخر ٣٠ يوم</h2>
+      <div class="bars" id="bars"></div>
+      <div class="days"><span id="d0"></span><span id="d1"></span><span id="d2"></span></div>
+    </div>
+
+    <div class="sec">
+      <h2>أحدث الأسماء</h2>
+      <table><thead><tr><th>الاسم</th><th>البلد</th><th>الوقت</th></tr></thead>
+      <tbody id="recent"></tbody></table>
+      <div class="note">الاسم اللي الشخص كتبه بنفسه أول ما فتح التطبيق (أو غيّره من الإعدادات). مش اسم حساب ومش موثّق، ومربوط بمفتاح عشوائي في المتصفح بس.</div>
+    </div>
+
+    <div class="sec">
+      <h2>البلاد</h2>
+      <table><thead><tr><th>البلد</th><th>فتحات</th><th>أجهزة</th></tr></thead>
+      <tbody id="countries"></tbody></table>
+    </div>
+
+    <div class="sec">
+      <h2>نسخ التطبيق</h2>
+      <table><thead><tr><th>النسخة</th><th>فتحات</th></tr></thead>
+      <tbody id="versions"></tbody></table>
+      <div class="note">مفيش IP متخزّن، ومفيش إيميل، ومفيش موقع أدق من البلد، ومفيش معرّف إعلانات. البلد بتتحدد من الطلب نفسه على السيرفر.</div>
+    </div>
+  </div>
+</div>
+<script>
+const SB = 'https://eszjrjtitrmkbjjkdntg.supabase.co';
+const KEY = 'sb_publishable_Fliw91X0sveYlmgnVEzwzg_vUNqh_t9';
+const H = { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' };
+const AR = {EG:'مصر',SA:'السعودية',AE:'الإمارات',KW:'الكويت',QA:'قطر',BH:'البحرين',OM:'عمان',JO:'الأردن',
+  LB:'لبنان',SY:'سوريا',IQ:'العراق',PS:'فلسطين',SD:'السودان',LY:'ليبيا',TN:'تونس',DZ:'الجزائر',MA:'المغرب',
+  YE:'اليمن',TR:'تركيا',US:'أمريكا',GB:'بريطانيا',DE:'ألمانيا',FR:'فرنسا',CA:'كندا',AU:'أستراليا',
+  NL:'هولندا',IT:'إيطاليا',ES:'إسبانيا',SE:'السويد',AT:'النمسا',CH:'سويسرا',BE:'بلجيكا',GR:'اليونان',CY:'قبرص'};
+const key = (location.hash.match(/k=([0-9a-f]{16,64})/) || [])[1] || new URLSearchParams(location.search).get('k') || '';
+const $ = id => document.getElementById(id);
+const num = n => (n == null ? '—' : Number(n).toLocaleString('ar-EG'));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function when(iso) {
+  if (!iso) return '—';
+  try {
+    const d = new Date(iso);
+    return d.toLocaleString('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  } catch (e) { return iso; }
+}
+function fail(msg) {
+  $('err').classList.remove('hide');
+  $('err').textContent = msg;
+}
+async function load() {
+  if (!key) return fail('الرابط ناقص المفتاح. افتح الرابط اللي فيه المفتاح كامل.');
+  let d;
+  try {
+    const res = await fetch(SB + '/rest/v1/rpc/siraj_stats', { method: 'POST', headers: H, body: JSON.stringify({ p_key: key }) });
+    if (!res.ok) return fail(res.status === 401 ? 'المفتاح مش صح.' : 'السيرفر رجّع خطأ ' + res.status + '.');
+    d = await res.json();
+  } catch (e) {
+    return fail('مش قادر أوصل للسيرفر. جرّب تاني.');
+  }
+  $('body').classList.remove('hide');
+  $('s-total').textContent = num(d.total_opens);
+  $('s-dev').textContent = num(d.total_devices);
+  $('s-names').textContent = num(d.total_names);
+  $('s-last').textContent = when(d.last_open);
+  $('s-today').textContent = num(d.today_opens);
+  $('s-todaydev').textContent = num(d.today_devices);
+  $('s-d7').textContent = num(d.d7_opens);
+  $('s-d7dev').textContent = num(d.d7_devices);
+  const pl = {};
+  (d.platforms || []).forEach(p => { pl[p.platform] = p.opens; });
+  $('s-apk').textContent = num(pl.android || 0);
+  $('s-web').textContent = num(pl.web || 0);
+
+  const daily = d.daily || [];
+  const max = Math.max(1, ...daily.map(x => x.opens));
+  $('bars').innerHTML = daily.map(x =>
+    `<div class="${x.opens ? '' : 'z'}" style="height:${x.opens ? Math.max(4, Math.round(x.opens / max * 96)) : 3}px" title="${esc(x.day)} — ${num(x.opens)} فتحة، ${num(x.devices)} جهاز"></div>`
+  ).join('');
+  if (daily.length) {
+    $('d0').textContent = when(daily[0].day + 'T12:00:00Z');
+    $('d1').textContent = when(daily[Math.floor(daily.length / 2)].day + 'T12:00:00Z');
+    $('d2').textContent = when(daily[daily.length - 1].day + 'T12:00:00Z');
+  }
+
+  $('recent').innerHTML = (d.recent || []).map(r =>
+    `<tr><td>${esc(r.name || 'من غير اسم')}</td><td><span class="badge">${esc(AR[r.country] || r.country || '؟')}</span></td><td class="n">${esc(when(r.at))}</td></tr>`
+  ).join('') || '<tr><td colspan="3" style="color:#A79C8B">لسه مفيش فتحات.</td></tr>';
+
+  $('countries').innerHTML = (d.countries || []).map(c =>
+    `<tr><td><span class="badge">${esc(AR[c.country] || c.country || '؟')}</span></td><td class="n">${num(c.opens)}</td><td class="n">${num(c.devices)}</td></tr>`
+  ).join('') || '<tr><td colspan="3" style="color:#A79C8B">—</td></tr>';
+
+  $('versions').innerHTML = (d.versions || []).map(v =>
+    `<tr><td>${esc(v.version === 'apk' ? 'تطبيق مثبّت' : v.version)}</td><td class="n">${num(v.opens)}</td></tr>`
+  ).join('') || '<tr><td colspan="2" style="color:#A79C8B">—</td></tr>';
+}
+load();
+</script>
+</body>
+</html>
