@@ -41,7 +41,7 @@ td.n{font-variant-numeric:tabular-nums;color:var(--dim);text-align:end}
 <body>
 <div class="wrap">
   <h1>SIRAJ — الإحصائيات</h1>
-  <p class="sub">عدد فتحات التطبيق، والأجهزة، والبلاد. مفيش حسابات ومفيش أي بيانات شخصية — الأسماء اللي تحت كتبها الناس بنفسها، يعني ألقاب مش حسابات موثّقة.</p>
+  <p class="sub">عدد فتحات التطبيق، والأجهزة، والبلاد. مفيش حسابات ومفيش أي بيانات شخصية — الأسماء اللي تحت كتبها الناس بنفسها، يعني ألقاب مش حسابات موثّقة. فتحات جهازك إنت مش داخلة في أي رقم هنا.</p>
   <div id="err" class="err hide"></div>
   <div id="body" class="hide">
     <div class="grid">
@@ -53,6 +53,13 @@ td.n{font-variant-numeric:tabular-nums;color:var(--dim);text-align:end}
       <div class="card"><div class="k">آخر ٧ أيام</div><div class="v"><span id="s-d7">—</span><small><span id="s-d7dev">—</span> جهاز</small></div></div>
       <div class="card"><div class="k">من التطبيق المثبّت</div><div class="v" id="s-apk" style="font-size:20px">—</div></div>
       <div class="card"><div class="k">من المتصفح</div><div class="v" id="s-web" style="font-size:20px">—</div></div>
+    </div>
+
+    <div class="sec" id="mine-sec">
+      <h2>فتحاتك إنت — مش محسوبة في الأرقام</h2>
+      <table><thead><tr><th>الاسم</th><th>فتحات</th><th>آخر فتحة</th></tr></thead>
+      <tbody id="mine"></tbody></table>
+      <div class="note">جهازك متعلّم عندنا إنه بتاعك، فكل فتحة منه بتتسجل ومابتتحسبش: لا في الإجمالي، ولا في الأجهزة، ولا في البلاد، ولا في نسخ التطبيق. بيفضل يبان هنا لو حبيت تشوفه.</div>
     </div>
 
     <div class="sec">
@@ -105,8 +112,19 @@ function fail(msg) {
   $('err').classList.remove('hide');
   $('err').textContent = msg;
 }
+/* الجهاز اللي فاتح الصفحة: لو ده نفس الجهاز اللي بيفتح التطبيق (نفس الموقع،
+   نفس التخزين المحلي) بنعلّمه إنه جهاز صاحب التطبيق، فمايتحسبش في الأرقام. */
+const dev = (() => { try { return localStorage.getItem('siraj-device') || ''; } catch (e) { return ''; } })();
+async function claimOwner() {
+  if (!dev || dev.length < 6) return;
+  try {
+    await fetch(SB + '/rest/v1/rpc/siraj_owner', { method: 'POST', headers: H, body: JSON.stringify({ p_device: dev, p_key: key }) });
+  } catch (e) {}
+}
+
 async function load() {
   if (!key) return fail('الرابط ناقص المفتاح. افتح الرابط اللي فيه المفتاح كامل.');
+  await claimOwner();
   let d;
   try {
     const res = await fetch(SB + '/rest/v1/rpc/siraj_stats', { method: 'POST', headers: H, body: JSON.stringify({ p_key: key }) });
@@ -139,6 +157,11 @@ async function load() {
     $('d1').textContent = when(daily[Math.floor(daily.length / 2)].day + 'T12:00:00Z');
     $('d2').textContent = when(daily[daily.length - 1].day + 'T12:00:00Z');
   }
+
+  const me = d.owner || {};
+  $('mine').innerHTML = (me.opens
+    ? `<tr><td>${esc(me.name || 'من غير اسم')}</td><td class="n">${num(me.opens)}</td><td class="n">${esc(when(me.last_open))}</td></tr>`
+    : '<tr><td colspan="3" style="color:#A79C8B">لسه مفيش فتحات من جهازك.</td></tr>');
 
   $('recent').innerHTML = (d.recent || []).map(r =>
     `<tr><td>${esc(r.name || 'من غير اسم')}</td><td><span class="badge">${esc(AR[r.country] || r.country || '؟')}</span></td><td class="n">${esc(when(r.at))}</td></tr>`
