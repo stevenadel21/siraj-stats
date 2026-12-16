@@ -8,8 +8,8 @@
 <title>SIRAJ — الإحصائيات</title>
 <style>
 :root{
-  --bg:#ffffff;--ink:#111111;--dim:#6b7280;
-  --line:#e6e6e6;--frame:#dcdcdc;--head:#f6f6f6;
+  --bg:#ffffff;--ink:#141414;--dim:#8a8a8a;--sub:#6f6f6f;
+  --card:#ffffff;--edge:#ececec;--tint:#fafafa;--head:#f7f7f7;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -19,52 +19,48 @@ body{
   font-size:14px;line-height:1.6;
   font-variant-numeric:tabular-nums;
 }
-.wrap{max-width:520px;margin:0 auto;padding:26px 16px 56px}
+.wrap{max-width:520px;margin:0 auto;padding:28px 16px 60px}
 
-header{padding:0 0 16px;border-bottom:1px solid var(--line)}
+header{padding:0 0 18px}
 h1{margin:0;font-size:18px;font-weight:600;letter-spacing:0}
 h1 span{color:var(--dim);font-weight:400;font-size:13px;margin-inline-start:7px}
 
 .kpis{
-  display:grid;grid-template-columns:1fr 1fr;
-  border:1px solid var(--frame);border-top:none;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
 }
-.kpi{padding:15px 12px 14px}
-.kpi:nth-child(odd){border-inline-end:1px solid var(--line)}
-.kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}
-.k{color:var(--dim);font-size:11.5px;margin:0 0 3px}
-.v{font-size:26px;line-height:1.2;font-weight:600}
+.kpi{
+  border:1px solid var(--edge);border-radius:14px;background:var(--card);
+  padding:20px 16px 18px;
+}
+.k{color:var(--dim);font-size:11.5px;margin:0 0 6px}
+.v{font-size:31px;line-height:1.15;font-weight:600;letter-spacing:-.5px}
 
-section{margin:26px 0 0}
-.head{
-  display:flex;align-items:baseline;justify-content:space-between;
-  gap:10px;margin:0 0 8px;
-}
+section{margin:30px 0 0}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
 h2{margin:0;font-size:13px;font-weight:600}
 .meta{color:var(--dim);font-size:11.5px;white-space:nowrap}
 
-table{
-  width:100%;border-collapse:collapse;
-  border:1px solid var(--frame);font-size:13.5px;
-}
+.card{border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:var(--card)}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
 thead th{
-  background:var(--head);color:#111;font-weight:600;font-size:11.5px;
-  text-align:start;padding:9px 10px;border-bottom:1px solid var(--frame);
-  white-space:nowrap;
+  background:var(--head);color:var(--dim);font-weight:500;font-size:11px;
+  letter-spacing:.03em;text-align:start;padding:10px 16px;
+  border-bottom:1px solid var(--edge);white-space:nowrap;
 }
-thead th.c{text-align:center}
-tbody td{padding:11px 10px;border-top:1px solid var(--line);vertical-align:baseline}
-tbody tr:first-child td{border-top:none}
-tbody td.c{text-align:center}
-tbody td.e{text-align:end;white-space:nowrap;color:var(--dim)}
-tbody td.dim{color:var(--dim)}
-tbody td.empty{color:var(--dim);padding:16px 10px}
-tbody tr.mine td{background:#fbfbfb}
+thead th.e{text-align:end}
+tbody td{padding:14px 16px;vertical-align:middle}
+tbody tr:nth-child(even) td{background:var(--tint)}
+tbody td.e{text-align:end;white-space:nowrap}
+.nm{font-size:14.5px;font-weight:500}
+.sub{color:var(--sub);font-size:11.5px;margin-top:2px}
+.tm{font-size:15px;font-weight:600;letter-spacing:-.2px}
+.num{font-size:15px;font-weight:600}
+td.empty{color:var(--dim);padding:18px 16px}
 
-.caption{color:var(--dim);font-size:11.5px;margin:8px 0 0}
-.err{border:1px solid #e0b4b4;background:#fdf3f3;color:#8a2b2b;padding:12px 14px;font-size:13px}
+.caption{color:var(--dim);font-size:11.5px;margin:10px 2px 0}
+.err{border:1px solid #e0b4b4;background:#fdf3f3;color:#8a2b2b;padding:12px 14px;font-size:13px;border-radius:12px}
 .hide{display:none}
-footer{margin:34px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:11px}
+footer{margin:36px 0 0;color:var(--dim);font-size:11px;line-height:1.9}
 </style>
 </head>
 <body>
@@ -87,34 +83,42 @@ footer{margin:34px 0 0;padding-top:14px;border-top:1px solid var(--line);color:v
 
     <section>
       <div class="head"><h2>أحدث الفتحات</h2><span class="meta" id="recent-meta"></span></div>
-      <table>
-        <thead><tr><th>الاسم</th><th>البلد</th><th>التطبيق</th><th class="c">الوقت</th></tr></thead>
-        <tbody id="recent"></tbody>
-      </table>
+      <div class="card">
+        <table>
+          <thead><tr><th>الاسم</th><th class="e">الوقت</th></tr></thead>
+          <tbody id="recent"></tbody>
+        </table>
+      </div>
     </section>
 
     <section>
       <div class="head"><h2>البلدان</h2><span class="meta" id="countries-meta"></span></div>
-      <table>
-        <thead><tr><th>البلد</th><th class="c">فتحات</th><th class="c">أجهزة</th></tr></thead>
-        <tbody id="countries"></tbody>
-      </table>
+      <div class="card">
+        <table>
+          <thead><tr><th>البلد</th><th class="e">فتحات</th></tr></thead>
+          <tbody id="countries"></tbody>
+        </table>
+      </div>
     </section>
 
     <section>
       <div class="head"><h2>آخر 30 يوم</h2><span class="meta" id="daily-meta"></span></div>
-      <table>
-        <thead><tr><th>اليوم</th><th class="c">فتحات</th><th class="c">أجهزة</th></tr></thead>
-        <tbody id="daily"></tbody>
-      </table>
+      <div class="card">
+        <table>
+          <thead><tr><th>اليوم</th><th class="e">فتحات</th></tr></thead>
+          <tbody id="daily"></tbody>
+        </table>
+      </div>
     </section>
 
     <section>
       <div class="head"><h2>فتحاتك إنت</h2><span class="meta" id="mine-meta"></span></div>
-      <table>
-        <thead><tr><th>البلد</th><th class="c">فتحات</th><th class="c">آخر فتحة</th></tr></thead>
-        <tbody id="mine"></tbody>
-      </table>
+      <div class="card">
+        <table>
+          <thead><tr><th>البلد</th><th class="e">فتحات</th></tr></thead>
+          <tbody id="mine"></tbody>
+        </table>
+      </div>
       <p class="caption">مش محسوبة في أي رقم فوق.</p>
     </section>
 
@@ -139,7 +143,7 @@ const num = n => (n == null ? '—' : Number(n).toLocaleString('en-US'));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const country = c => AR[c] || c || '—';
 
-/* أرقام لاتينية، وأسماء الشهور عربية: ar-EG-u-nu-latn */
+/* أرقام لاتينية، وأسماء الشهور عربية */
 const tTime = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeZone:'Africa/Cairo', hour:'numeric', minute:'2-digit' });
 const tDay  = new Intl.DateTimeFormat('ar-EG-u-nu-latn', { timeZone:'Africa/Cairo', day:'numeric', month:'short' });
 const tKey  = new Intl.DateTimeFormat('en-CA', { timeZone:'Africa/Cairo', year:'numeric', month:'2-digit', day:'2-digit' });
@@ -158,7 +162,7 @@ function dayLabel(day) {
 function app(r) {
   const v = String(r.version || '').replace(/^apk-/, '');
   const p = r.platform === 'android' ? 'مثبّت' : 'متصفح';
-  return v ? p + ' · ' + v : p;
+  return v ? p + ' ' + v : p;
 }
 function fail(msg) {
   $('err').classList.remove('hide');
@@ -195,38 +199,37 @@ function render(d) {
     : (d.recent || []).map(r => ({ name: r.name, country: r.country, platform: r.platform, version: r.version, at: r.at }));
 
   const shown = opens.slice(0, 20);
-  $('recent-meta').textContent = opens.length ? 'آخر ' + num(shown.length) : '';
+  $('recent-meta').textContent = shown.length ? 'آخر ' + num(shown.length) : '';
   $('recent').innerHTML = shown.map(r =>
-    '<tr><td>' + esc(r.name || 'من غير اسم') + '</td>' +
-    '<td>' + esc(country(r.country)) + '</td>' +
-    '<td class="dim">' + esc(app(r)) + '</td>' +
-    '<td class="c">' + esc(when(r.at)) + '</td></tr>'
-  ).join('') || rowEmpty(4, 'لسه مفيش فتحات');
+    '<tr><td><div class="nm">' + esc(r.name || 'من غير اسم') + '</div>' +
+    '<div class="sub">' + esc(country(r.country)) + ' · ' + esc(app(r)) + '</div></td>' +
+    '<td class="e"><span class="tm">' + esc(when(r.at)) + '</span></td></tr>'
+  ).join('') || rowEmpty(2, 'لسه مفيش فتحات');
 
   const cs = d.countries || [];
   $('countries-meta').textContent = cs.length ? num(cs.length) + ' بلد' : '';
   $('countries').innerHTML = cs.map(c =>
-    '<tr><td>' + esc(country(c.country)) + '</td>' +
-    '<td class="c">' + num(c.opens) + '</td>' +
-    '<td class="c">' + num(c.devices) + '</td></tr>'
-  ).join('') || rowEmpty(3, '—');
+    '<tr><td><div class="nm">' + esc(country(c.country)) + '</div>' +
+    '<div class="sub">' + num(c.devices) + ' جهاز</div></td>' +
+    '<td class="e"><span class="num">' + num(c.opens) + '</span></td></tr>'
+  ).join('') || rowEmpty(2, '—');
 
   const days = (d.daily || []).filter(x => Number(x.opens) > 0).slice().reverse();
   const sum = (d.daily || []).reduce((a, x) => a + Number(x.opens || 0), 0);
   $('daily-meta').textContent = days.length ? 'المجموع ' + num(sum) : '';
   $('daily').innerHTML = days.map(x =>
-    '<tr><td>' + esc(dayLabel(x.day)) + '</td>' +
-    '<td class="c">' + num(x.opens) + '</td>' +
-    '<td class="c">' + num(x.devices) + '</td></tr>'
-  ).join('') || rowEmpty(3, 'مفيش فتحات');
+    '<tr><td><div class="nm">' + esc(dayLabel(x.day)) + '</div>' +
+    '<div class="sub">' + num(x.devices) + ' جهاز</div></td>' +
+    '<td class="e"><span class="num">' + num(x.opens) + '</span></td></tr>'
+  ).join('') || rowEmpty(2, 'مفيش فتحات');
 
   const me = d.owner || {};
   $('mine-meta').textContent = me.name || '';
   $('mine').innerHTML = me.opens
-    ? '<tr class="mine"><td>' + esc(country(me.country)) + '</td>' +
-      '<td class="c">' + num(me.opens) + '</td>' +
-      '<td class="c">' + esc(when(me.last_open)) + '</td></tr>'
-    : rowEmpty(3, 'لسه مفيش فتحات من جهازك');
+    ? '<tr><td><div class="nm">' + esc(country(me.country)) + '</div>' +
+      '<div class="sub">آخر فتحة ' + esc(when(me.last_open)) + '</div></td>' +
+      '<td class="e"><span class="num">' + num(me.opens) + '</span></td></tr>'
+    : rowEmpty(2, 'لسه مفيش فتحات من جهازك');
 }
 
 async function load() {
