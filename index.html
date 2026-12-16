@@ -122,6 +122,17 @@ footer{margin:36px 0 0;color:var(--dim);font-size:11px;line-height:1.9}
       <p class="caption">مش محسوبة في أي رقم فوق.</p>
     </section>
 
+    <section>
+      <div class="head"><h2>فتحاتي أنا</h2><span class="meta" id="tests-meta"></span></div>
+      <div class="card">
+        <table>
+          <thead><tr><th>الاسم</th><th class="e">الوقت</th></tr></thead>
+          <tbody id="tests"></tbody>
+        </table>
+      </div>
+      <p class="caption">فتحات بعملها أنا وأنا بختبر التطبيق، مكتوب على كل واحدة «تجربة»، ومش داخلة في أي رقم فوق.</p>
+    </section>
+
   </div>
 
   <footer>الأسماء اللي كتبها الناس بنفسها ألقاب، مش حسابات. البلد بيتحدد من الطلب نفسه على السيرفر.</footer>
@@ -222,6 +233,14 @@ function render(d) {
     '<div class="sub">' + num(x.devices) + ' جهاز</div></td>' +
     '<td class="e"><span class="num">' + num(x.opens) + '</span></td></tr>'
   ).join('') || rowEmpty(2, 'مفيش فتحات');
+
+  const tests = d.test_opens || [];
+  $('tests-meta').textContent = tests.length ? 'آخر ' + num(tests.length) : '';
+  $('tests').innerHTML = tests.map(r =>
+    '<tr><td><div class="nm">أنا</div>' +
+    '<div class="sub">تجربة · مش زائر · ' + esc(country(r.country)) + ' · ' + esc(app(r)) + '</div></td>' +
+    '<td class="e"><span class="tm">' + esc(when(r.at)) + '</span></td></tr>'
+  ).join('') || rowEmpty(2, 'مفيش تجارب');
 
   const me = d.owner || {};
   $('mine-meta').textContent = me.name || '';
