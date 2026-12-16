@@ -201,7 +201,7 @@ function render(d) {
   const shown = opens.slice(0, 20);
   $('recent-meta').textContent = shown.length ? 'آخر ' + num(shown.length) : '';
   $('recent').innerHTML = shown.map(r =>
-    '<tr><td><div class="nm">' + esc(r.name || 'من غير اسم') + '</div>' +
+    '<tr><td><div class="nm">' + esc(r.name || 'زائر') + '</div>' +
     '<div class="sub">' + esc(country(r.country)) + ' · ' + esc(app(r)) + '</div></td>' +
     '<td class="e"><span class="tm">' + esc(when(r.at)) + '</span></td></tr>'
   ).join('') || rowEmpty(2, 'لسه مفيش فتحات');
